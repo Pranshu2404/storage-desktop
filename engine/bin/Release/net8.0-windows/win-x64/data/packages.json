@@ -1,0 +1,249 @@
+{
+  "$comment": [
+    "T3 metadata catalogue. Nothing in this file is duplicated in code.",
+    "",
+    "Contract:",
+    "  familyName          Join key. Matches the AppX package family name exactly.",
+    "  displayName         Overrides whatever Windows reports. Only set it when the",
+    "                      OS name is wrong or unrecognisable to a normal person.",
+    "  summary             One line, sentence case, no trailing period, <= 90 chars.",
+    "                      Says what the thing IS, not what the app will do to it.",
+    "  category            Grouping and icon tint. Open set; unknown values fall back.",
+    "  removalClass        safe      -- no functional loss expected",
+    "                      review    -- removable, but the user should read the note",
+    "                      protected -- the app refuses to remove it at all",
+    "  removalNote         Shown in the confirmation step for review/protected items.",
+    "  reinstatementGuards Ordered list of mechanisms that would put the package back.",
+    "                      Walked as data by PackageRemover; adding one here needs no",
+    "                      code change. optional:true means a failure is recorded and",
+    "                      skipped rather than failing the whole removal.",
+    "",
+    "Guard types:",
+    "  registryValue  target=HIVE\\Sub\\Key, valueName, valueKind(dword|string), value",
+    "  scheduledTask  target=full task path, disabled via schtasks",
+    "  service        target=service name, start type set to disabled"
+  ],
+
+  "schemaVersion": 1,
+  "catalogVersion": "2026.02.1",
+
+  "defaults": {
+    "removalClass": "review",
+    "category": "other",
+    "summary": "No description is available for this package"
+  },
+
+  "packages": [
+    {
+      "familyName": "Microsoft.MicrosoftSolitaireCollection_8wekyb3d8bbwe",
+      "displayName": "Solitaire",
+      "summary": "Microsoft's card game collection, preinstalled with Windows",
+      "category": "game",
+      "removalClass": "safe",
+      "reinstatementGuards": [
+        {
+          "type": "registryValue",
+          "label": "Stop silent app reinstalls",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SilentInstalledAppsEnabled",
+          "valueKind": "dword",
+          "value": "0"
+        },
+        {
+          "type": "registryValue",
+          "label": "Stop preinstalled app restoration",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "PreInstalledAppsEnabled",
+          "valueKind": "dword",
+          "value": "0"
+        },
+        {
+          "type": "registryValue",
+          "label": "Disable consumer feature delivery",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableWindowsConsumerFeatures",
+          "valueKind": "dword",
+          "value": "1"
+        },
+        {
+          "type": "registryValue",
+          "label": "Stop suggested-content reinstatement",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SubscribedContent-338388Enabled",
+          "valueKind": "dword",
+          "value": "0",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "familyName": "Clipchamp.Clipchamp_yxz26nhyzhsrt",
+      "displayName": "Clipchamp",
+      "summary": "Microsoft's built-in video editor",
+      "category": "media",
+      "removalClass": "safe",
+      "reinstatementGuards": [
+        {
+          "type": "registryValue",
+          "label": "Stop silent app reinstalls",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SilentInstalledAppsEnabled",
+          "valueKind": "dword",
+          "value": "0"
+        },
+        {
+          "type": "registryValue",
+          "label": "Disable consumer feature delivery",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "valueName": "DisableWindowsConsumerFeatures",
+          "valueKind": "dword",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "familyName": "Microsoft.BingNews_8wekyb3d8bbwe",
+      "displayName": "Microsoft News",
+      "summary": "News feed app that also supplies the taskbar widgets panel",
+      "category": "news",
+      "removalClass": "review",
+      "removalNote": "Removing this empties the news section of the Widgets panel. Widgets itself keeps working.",
+      "reinstatementGuards": [
+        {
+          "type": "registryValue",
+          "label": "Stop silent app reinstalls",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SilentInstalledAppsEnabled",
+          "valueKind": "dword",
+          "value": "0"
+        },
+        {
+          "type": "registryValue",
+          "label": "Disable news and interests feed",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+          "valueName": "EnableFeeds",
+          "valueKind": "dword",
+          "value": "0",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "familyName": "Microsoft.BingWeather_8wekyb3d8bbwe",
+      "displayName": "Weather",
+      "summary": "Forecast app that feeds the taskbar weather widget",
+      "category": "utility",
+      "removalClass": "review",
+      "removalNote": "The taskbar weather widget stops updating after this is removed.",
+      "reinstatementGuards": [
+        {
+          "type": "registryValue",
+          "label": "Stop silent app reinstalls",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SilentInstalledAppsEnabled",
+          "valueKind": "dword",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "familyName": "Microsoft.ZuneMusic_8wekyb3d8bbwe",
+      "displayName": "Media Player",
+      "summary": "The default player for music and video files",
+      "category": "media",
+      "removalClass": "review",
+      "removalNote": "Audio and video files lose their default handler. Windows will ask you to pick a new one.",
+      "reinstatementGuards": []
+    },
+    {
+      "familyName": "Microsoft.XboxGamingOverlay_8wekyb3d8bbwe",
+      "displayName": "Xbox Game Bar",
+      "summary": "Overlay for game capture, performance stats and chat",
+      "category": "game",
+      "removalClass": "review",
+      "removalNote": "Win+G stops working, and some games use the overlay for screenshots and recording.",
+      "reinstatementGuards": [
+        {
+          "type": "registryValue",
+          "label": "Stop Game Bar from re-registering",
+          "target": "HKCU\\Software\\Microsoft\\GameBar",
+          "valueName": "UseNexusForGameBarEnabled",
+          "valueKind": "dword",
+          "value": "0",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "familyName": "Microsoft.GamingApp_8wekyb3d8bbwe",
+      "displayName": "Xbox",
+      "summary": "Xbox app for Game Pass installs and cloud gaming",
+      "category": "game",
+      "removalClass": "review",
+      "removalNote": "Any games installed through Game Pass will need to be reinstalled another way.",
+      "reinstatementGuards": []
+    },
+    {
+      "familyName": "MicrosoftTeams_8wekyb3d8bbwe",
+      "displayName": "Microsoft Teams (personal)",
+      "summary": "The consumer Teams client bundled with Windows",
+      "category": "communication",
+      "removalClass": "safe",
+      "removalNote": "This is the personal edition. A separately installed work or school Teams is unaffected.",
+      "reinstatementGuards": [
+        {
+          "type": "registryValue",
+          "label": "Stop the Chat auto-install",
+          "target": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Chat",
+          "valueName": "ChatIcon",
+          "valueKind": "dword",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "familyName": "Microsoft.WindowsStore_8wekyb3d8bbwe",
+      "displayName": "Microsoft Store",
+      "summary": "The app store, and the update channel for every other package here",
+      "category": "system",
+      "removalClass": "protected",
+      "removalNote": "Removing the Store breaks installation and updates for all packaged apps, and it cannot be reinstalled through normal means.",
+      "reinstatementGuards": []
+    },
+    {
+      "familyName": "Microsoft.WindowsTerminal_8wekyb3d8bbwe",
+      "displayName": "Windows Terminal",
+      "summary": "The default host for Command Prompt, PowerShell and WSL",
+      "category": "developer",
+      "removalClass": "protected",
+      "removalNote": "This is the default console host on Windows 11. Removing it degrades every command-line tool on the machine.",
+      "reinstatementGuards": []
+    },
+    {
+      "familyName": "Microsoft.Windows.Photos_8wekyb3d8bbwe",
+      "displayName": "Photos",
+      "summary": "The default image viewer and photo library",
+      "category": "media",
+      "removalClass": "review",
+      "removalNote": "Image files lose their default handler until you choose another viewer.",
+      "reinstatementGuards": []
+    },
+    {
+      "familyName": "Microsoft.YourPhone_8wekyb3d8bbwe",
+      "displayName": "Phone Link",
+      "summary": "Pairs an Android or iOS phone for calls, messages and photos",
+      "category": "utility",
+      "removalClass": "safe",
+      "reinstatementGuards": [
+        {
+          "type": "registryValue",
+          "label": "Stop silent app reinstalls",
+          "target": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "valueName": "SilentInstalledAppsEnabled",
+          "valueKind": "dword",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}

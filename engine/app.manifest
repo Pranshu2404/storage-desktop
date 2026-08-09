@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="M2M.Engine"/>
+
+  <!--
+    Section 2.3 compliance.
+
+    requestedExecutionLevel is asInvoker and NOTHING ELSE. The binary must never
+    auto-elevate. The SAME binary is used for both the unelevated broker instance
+    and the elevated worker instance; the elevated instance is created by an
+    explicit ShellExecuteEx("runas") call at the moment a privileged operation is
+    requested, never by the manifest, and never at startup.
+
+    If this were `requireAdministrator` or `highestAvailable`, the UI's spawn of
+    the engine at startup would raise UAC, which is an explicit fail.
+  -->
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 10 / 11 -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <!-- Required so FindFirstFileExW can walk paths beyond MAX_PATH without
+           \\?\ prefixing every single call site. -->
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+      <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+    </windowsSettings>
+  </application>
+</assembly>

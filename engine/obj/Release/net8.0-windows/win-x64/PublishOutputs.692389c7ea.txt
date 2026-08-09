@@ -1,0 +1,3 @@
+C:\Pranshu\storage-instrument\engine\bin\Release\net8.0-windows\win-x64\publish\m2m-engine.exe
+C:\Pranshu\storage-instrument\engine\bin\Release\net8.0-windows\win-x64\publish\data\packages.json
+C:\Pranshu\storage-instrument\engine\bin\Release\net8.0-windows\win-x64\publish\m2m-engine.pdb

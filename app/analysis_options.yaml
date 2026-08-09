@@ -1,0 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    # The engine is the source of truth for system state; the UI intentionally
+    # trusts typed DTOs decoded from it.
+    avoid_dynamic_calls: warning
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_final_locals: true
+    unawaited_futures: true
+    avoid_print: false # engine stderr is echoed to the debug console on purpose

@@ -1,0 +1,71 @@
+name: m2m_utility
+description: Windows desktop utility — Flutter UI shell.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  # Color.withValues() and TextScaler.clamp() require Flutter 3.27 / Dart 3.6.
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ---------------------------------------------------------------------------
+  # DEPENDENCY POLICY
+  #
+  # Section 2.1 forbids platform channels, native plugins and C++ in the UI
+  # process. Everything below is either pure Dart or a documented exception.
+  #
+  # There is exactly one exception, and it is called out in SUBMISSION-NOTES:
+  #
+  #   desktop_drop -- T6 requires drag-and-drop invocation. Receiving a file drop
+  #   on Windows requires an IDropTarget registration, which is a Win32 call.
+  #   Flutter has no built-in equivalent and the engine, being headless, has no
+  #   window to register one on. So T6's drag-and-drop requirement and Section
+  #   2.1's no-plugin rule cannot both be satisfied literally.
+  #
+  #   Resolution: use the plugin, but confine it to delivering STRINGS. It
+  #   performs no filesystem enumeration, reads no file, and touches nothing
+  #   privileged -- every path it yields is handed straight to the engine, which
+  #   independently validates existence, locks and permissions before anything
+  #   happens. A plugin-free fallback (paste paths) is also provided so the
+  #   feature is reachable without it.
+  # ---------------------------------------------------------------------------
+  desktop_drop: ^0.4.4
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: false
+
+  # ---------------------------------------------------------------------------
+  # FONTS
+  #
+  # The intended type is Inter (language) + IBM Plex Mono (measurement), both
+  # OFL-licensed. They are NOT bundled in the repo, so this block is commented out
+  # and a clean checkout builds without the font files present. In that state the
+  # app falls back to Segoe UI Variable + Cascadia Mono (see design/tokens.dart),
+  # which are Windows-native and keep the design intact, including tabular figures.
+  #
+  # To use the intended faces: drop the TTFs into app/fonts/ (see app/fonts/README)
+  # and uncomment the block below. The family names already match tokens.dart, so
+  # no code change is needed.
+  # ---------------------------------------------------------------------------
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: fonts/Inter-Regular.ttf
+  #         weight: 400
+  #       - asset: fonts/Inter-Medium.ttf
+  #         weight: 500
+  #       - asset: fonts/Inter-SemiBold.ttf
+  #         weight: 600
+  #   - family: PlexMono
+  #     fonts:
+  #       - asset: fonts/IBMPlexMono-Regular.ttf
+  #         weight: 400
+  #       - asset: fonts/IBMPlexMono-Medium.ttf
+  #         weight: 500
